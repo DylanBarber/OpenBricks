@@ -117,7 +117,7 @@ jobs:
           docker save "$IMAGE" | gzip -1 > "$ARCHIVE"
           test "$(stat -c %s "$ARCHIVE")" -lt 2000000000
           sha256sum "$ARCHIVE" > "$ARCHIVE.sha256"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: docker-${{ matrix.target }}
           path: |
